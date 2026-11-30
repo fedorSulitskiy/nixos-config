@@ -96,6 +96,7 @@
 
           catppuccin.nixosModules.catppuccin
           flyline.nixosModules.default
+          ryoku.nixosModules.default
 
           ({pkgs, ...}: {
             environment.systemPackages = [
