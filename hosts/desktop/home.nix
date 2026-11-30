@@ -18,7 +18,8 @@
   nvim.useLocal = true;
 
   withYaak.enable = true;
-  withNiri.enable = true;
+  # Ryoku materializes and owns ~/.config/niri in its sessions.
+  withNiri.enable = false;
   withProton.enable = true;
   withSignal.enable = true;
   withVscode.enable = true;
@@ -28,8 +29,9 @@
   withSteam.enable = true;
 
   programs.noctalia = {
+    # Keep Noctalia installed, but avoid running two desktop shells.
     enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
 
     settings = {
       # This may also be a string or path to a .toml file.

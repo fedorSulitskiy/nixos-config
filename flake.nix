@@ -15,6 +15,8 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Ryoku pins its own package set; do not add nixpkgs.follows here.
+    ryoku.url = "github:Ryoku-dev/Ryoku-on-NixOS";
     catppuccin.url = "github:catppuccin/nix/release-26.05";
     opencode-flake.url = "github:noblepayne/opencode-flake";
     flyline.url = "github:HalFrgrd/flyline";
@@ -30,6 +32,7 @@
     self,
     nixpkgs,
     noctalia,
+    ryoku,
     home-manager,
     zen-browser,
     catppuccin,
@@ -53,6 +56,7 @@
 
           flyline.nixosModules.default
           noctalia.nixosModules.default
+          ryoku.nixosModules.default
 
           ({pkgs, ...}: {
             environment.systemPackages = [

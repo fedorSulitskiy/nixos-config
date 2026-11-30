@@ -20,16 +20,18 @@
       programs.niri.enable = true;
       programs.xwayland.enable = true;
 
-      # Noctalia greeter runs under greetd (replaces SDDM)
-      services.greetd = {
-        enable = true;
-        settings.default_session = {
-          command = "${lib.getExe' pkgs.noctalia-greeter "noctalia-greeter-session"}";
-          user = "greeter";
-        };
+      # Boot into Ryoku's SDDM greeter, not Noctalia/greetd. Ryoku sets the
+      # "ryoku" theme and Wayland compositor; keep both explicit so a future
+      # module default cannot silently put Noctalia back.
+      services.displayManager.sddm = {
+        enable = lib.mkForce true;
+        theme = lib.mkForce "ryoku";
+        wayland.enable = lib.mkForce true;
       };
+      services.greetd.enable = lib.mkForce false;
+      services.displayManager.noctalia-greeter.enable = lib.mkForce false;
 
-      # Lets Noctalia greeter show user avatars from AccountsService
+      # Lets SDDM show user avatars from AccountsService
       services.accounts-daemon.enable = true;
     })
   ];
