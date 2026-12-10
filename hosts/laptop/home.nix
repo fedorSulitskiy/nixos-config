@@ -31,12 +31,4 @@
   home.username = username;
   home.homeDirectory = homeDirectory;
   home.stateVersion = "25.11";
-
-  catppuccin.cursors = {
-    enable = true;
-    flavor = "mocha";
-    accent = "dark";
-  };
-
-  home.pointerCursor.enable = true;
 }
