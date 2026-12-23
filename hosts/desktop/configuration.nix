@@ -13,6 +13,7 @@
   withNode.enable = true;
   withPython.enable = true;
   withGoMigrate.enable = true;
+  withGcloud.enable = true;
   withNixSupport.enable = true;
   withPrinting.enable = true;
 

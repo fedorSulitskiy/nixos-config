@@ -14,6 +14,7 @@
       (google-cloud-sdk.withExtraComponents [
         google-cloud-sdk.components.app-engine-go
       ])
+      google-cloud-sql-proxy
     ];
   };
 }
