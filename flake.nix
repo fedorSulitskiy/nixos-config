@@ -16,7 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Ryoku pins its own package set; do not add nixpkgs.follows here.
-    ryoku.url = "github:Ryoku-dev/Ryoku-on-NixOS";
+    ryoku.url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
     catppuccin.url = "github:catppuccin/nix/release-26.05";
     opencode-flake.url = "github:noblepayne/opencode-flake";
     flyline.url = "github:HalFrgrd/flyline";
