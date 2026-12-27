@@ -17,10 +17,7 @@
   withSlack.enable = true;
   # Ryoku materializes and owns ~/.config/niri in its sessions.
   withNiri.enable = false;
-  withProton.enable = true;
-  withSignal.enable = true;
   withVscode.enable = true;
-  withDiscord.enable = true;
   withSpotify.enable = true;
   withObsidian.enable = true;
   withLocalSend.enable = true;
