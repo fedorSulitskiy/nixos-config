@@ -129,6 +129,35 @@
           }
         ];
       };
+      nixos-local-server = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {inherit inputs;};
+        modules = [
+          ./hosts/local-server/configuration.nix
+          ./hosts/local-server/hardware-configuration.nix
+
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
+
+            # Fedor user configuration
+            home-manager.users.fedor = import ./hosts/local-server/home.nix {
+              username = "fedor";
+              homeDirectory = "/home/fedor";
+              inherit nvimLocalSrc nvimGithubSrc;
+            };
+
+            # Root user configuration
+            home-manager.users.root = import ./hosts/local-server/home.nix {
+              username = "root";
+              homeDirectory = "/root";
+              inherit nvimLocalSrc nvimGithubSrc;
+            };
+          }
+        ];
+      };
     };
   };
 }

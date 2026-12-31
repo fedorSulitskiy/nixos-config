@@ -1,0 +1,69 @@
+services:
+  museum:
+    image: ghcr.io/ente/server
+    restart: unless-stopped
+    ports:
+      - "8080:8080" # API
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - /var/lib/ente/museum.yaml:/museum.yaml:ro
+      - /var/lib/ente/data:/data:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/ping"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+  web:
+    image: ghcr.io/ente/web
+    restart: unless-stopped
+    ports:
+      - "3000:3000" # Photos web app
+      - "3002:3002" # Public albums
+    environment:
+      ENTE_API_ORIGIN: https://ente.fedor.systems:8443
+
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: ente_db
+    healthcheck:
+      test: pg_isready -q -d ente_db -U pguser
+      start_period: 40s
+      start_interval: 1s
+    volumes:
+      - /var/lib/ente/postgres:/var/lib/postgresql/data
+
+  minio:
+    image: pgsty/silo
+    restart: unless-stopped
+    ports:
+      - "3200:3200" # MinIO API
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD}"
+      MINIO_API_CORS_ALLOW_ORIGIN: "https://photos.fedor.systems:8443"
+    command: server /data --address ":3200" --console-address ":3201"
+    volumes:
+      - /srv/ente-storage/minio:/data
+    post_start:
+      - command: |
+          sh -c '
+          while ! mc alias set h0 http://minio:3200 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD 2>/dev/null
+          do
+            echo "Waiting for minio..."
+            sleep 0.5
+          done
+
+          cd /data
+
+          mc mb -p b2-eu-cen
+          mc mb -p wasabi-eu-central-2-v3
+          mc mb -p scw-eu-fr-v3
+          '
