@@ -92,6 +92,7 @@ in {
 
   environment.systemPackages = [
     pkgs.git
+    pkgs.gh
     pkgs.wget
     pkgs.ripgrep
     pkgs.lazygit
